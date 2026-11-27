@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Guia interativo de respiração e pausa, material complementar da cartilha Você não está sozinho.">
+<title>Guia de Respiração</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,900;1,900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --verde:#2E7A4E; --verde-fundo:#DCEBE2; --verde-escuro:#1C4F33;
+    --rosa:#F3C4CE; --rosa-linha:#C9899C;
+    --roxo:#5B4BC4; --roxo-claro:#E4E0FA;
+    --coral:#F2552C;
+    --papel:#FBF6EC; --cartao:#FFFFFF;
+    --tinta:#17241C; --tinta-suave:rgba(23,36,28,.62);
+    --borda:rgba(23,36,28,.12);
+    color-scheme:light;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --verde:#6FC694; --verde-fundo:#1C3528; --verde-escuro:#A8DEC0;
+      --rosa:#F3C4CE; --rosa-linha:#C9899C;
+      --roxo:#9D90F0; --roxo-claro:#262046;
+      --coral:#FF7A54;
+      --papel:#11170F; --cartao:#1A221A;
+      --tinta:#ECF2EC; --tinta-suave:rgba(236,242,236,.66);
+      --borda:rgba(236,242,236,.16);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --verde:#6FC694; --verde-fundo:#1C3528; --verde-escuro:#A8DEC0;
+    --rosa:#F3C4CE; --rosa-linha:#C9899C;
+    --roxo:#9D90F0; --roxo-claro:#262046;
+    --coral:#FF7A54;
+    --papel:#11170F; --cartao:#1A221A;
+    --tinta:#ECF2EC; --tinta-suave:rgba(236,242,236,.66);
+    --borda:rgba(236,242,236,.16);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--papel);color:var(--tinta);
+    font-family:'Inter',system-ui,sans-serif;line-height:1.62;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding-block:34px 56px;padding-inline:16px;}
+
+  /* cabeçalho */
+  .topo{text-align:center;margin-bottom:30px;}
+  .chapeu{font-family:'Archivo',sans-serif;font-weight:600;font-size:11px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-suave);}
+  h1{font-family:'Archivo',sans-serif;font-weight:900;font-style:italic;
+    font-size:clamp(34px,8vw,52px);line-height:1;color:var(--verde);
+    margin:10px 0 12px;letter-spacing:-.01em;text-wrap:balance;}
+  .topo p{margin:0 auto;max-width:46ch;color:var(--tinta-suave);font-size:15px;}
+
+  /* seletor de técnica */
+  .tecnicas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+    margin:26px 0 8px;}
+  .tecnicas button{
+    font:600 13px/1 'Inter',sans-serif;padding:11px 16px;border-radius:999px;
+    border:1.6px solid var(--borda);background:var(--cartao);color:var(--tinta);
+    cursor:pointer;transition:.18s;
+  }
+  .tecnicas button[aria-pressed="true"]{
+    background:var(--verde);border-color:var(--verde);color:var(--papel);
+  }
+
+  /* círculo */
+  .palco{display:grid;place-items:center;margin:22px 0 10px;
+    min-height:min(72vw,310px);}
+  .circulo-caixa{position:relative;width:min(72vw,300px);aspect-ratio:1;
+    display:grid;place-items:center;}
+  .anel{position:absolute;inset:0;border-radius:50%;
+    border:2px dashed var(--borda);}
+  .bola{
+    width:100%;aspect-ratio:1;border-radius:50%;
+    background:var(--verde);transform:scale(.5);
+    transition:transform linear;
+    display:grid;place-items:center;text-align:center;
+  }
+  .bola .fase{font-family:'Archivo',sans-serif;font-weight:900;font-style:italic;
+    font-size:clamp(17px,4.4vw,24px);color:var(--papel);line-height:1.1;}
+  .bola .conta{font-family:'Archivo',sans-serif;font-weight:900;
+    font-size:clamp(30px,8vw,46px);color:var(--papel);line-height:1;
+    font-variant-numeric:tabular-nums;margin-top:4px;}
+
+  .controles{display:flex;gap:10px;justify-content:center;align-items:center;
+    flex-wrap:wrap;margin-top:6px;}
+  .btn{font:700 15px/1 'Inter',sans-serif;padding:14px 28px;border-radius:999px;
+    border:none;background:var(--verde);color:var(--papel);cursor:pointer;
+    transition:.18s;}
+  .btn.secundario{background:transparent;color:var(--verde);
+    border:1.8px solid var(--verde);}
+  .ciclos{font-size:13px;color:var(--tinta-suave);font-variant-numeric:tabular-nums;}
+
+  /* cards */
+  h2{font-family:'Archivo',sans-serif;font-weight:900;font-style:italic;
+    font-size:26px;color:var(--verde);margin:46px 0 4px;letter-spacing:-.01em;}
+  .sub{color:var(--tinta-suave);font-size:14px;margin:0 0 18px;}
+  .cards{display:grid;gap:14px;}
+  .card{background:var(--cartao);border:1.6px solid var(--borda);
+    border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start;}
+  .card .ico{flex:none;width:46px;height:46px;border-radius:13px;
+    display:grid;place-items:center;}
+  .ico.a{background:var(--verde-fundo);} .ico.b{background:var(--roxo-claro);}
+  .ico.c{background:#FBE4E9;}
+  .card h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:16.5px;
+    margin:1px 0 5px;}
+  .card p{margin:0;font-size:14.2px;color:var(--tinta-suave);}
+
+  .aviso{margin-top:34px;background:var(--verde-fundo);border-radius:16px;
+    padding:20px 22px;font-size:14px;color:var(--verde-escuro);}
+  .aviso b{font-weight:700;}
+  .rodape{margin-top:38px;padding-top:18px;border-top:1.6px solid var(--borda);
+    font-size:12px;color:var(--tinta-suave);text-align:center;line-height:1.8;}
+  @media (prefers-reduced-motion: reduce){.bola{transition:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <div class="chapeu">Cartilha 4N &middot; Parte 1</div>
+    <h1>RESPIRA</h1>
+    <p>Três minutos bastam para o corpo sair do estado de alerta. Escolha um
+       ritmo, siga o círculo e deixe o resto esperar.</p>
+  </header>
+
+  <div class="tecnicas" id="tecnicas"></div>
+  <p class="sub" id="descricao" style="text-align:center;margin-top:12px;"></p>
+
+  <div class="palco">
+    <div class="circulo-caixa">
+      <div class="anel"></div>
+      <div class="bola" id="bola">
+        <div>
+          <div class="fase" id="fase">Pronto?</div>
+          <div class="conta" id="conta">&mdash;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controles">
+    <button class="btn" id="play">Começar</button>
+    <button class="btn secundario" id="reset">Zerar</button>
+    <span class="ciclos" id="ciclos">0 ciclos</span>
+  </div>
+
+  <h2>Se a respiração não for suficiente</h2>
+  <p class="sub">Outras formas de reduzir a ativação quando a cabeça não desacelera.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="ico a">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+             stroke="#2E7A4E" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l2.8 1.8"/>
+        </svg>
+      </div>
+      <div><h3>5-4-3-2-1: voltar para o presente</h3>
+        <p>Nomeie 5 coisas que você vê, 4 que escuta, 3 que consegue tocar,
+           2 que sente o cheiro e 1 que consegue provar. A atenção sai do
+           pensamento acelerado e volta para o ambiente.</p></div>
+    </div>
+    <div class="card">
+      <div class="ico b">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+             stroke="#5B4BC4" stroke-width="1.9" stroke-linecap="round"
+             stroke-linejoin="round">
+          <path d="M4 6.5h16M4 12h11M4 17.5h7"/>
+        </svg>
+      </div>
+      <div><h3>Nomear o que está sentindo</h3>
+        <p>Dizer para si mesmo &ldquo;estou exausto&rdquo; ou &ldquo;estou
+           ansioso&rdquo; reduz a intensidade da emoção. Reconhecer o estado
+           ativa o controle e diminui a reatividade.</p></div>
+    </div>
+    <div class="card">
+      <div class="ico c">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+             stroke="#C9899C" stroke-width="1.9" stroke-linecap="round"
+             stroke-linejoin="round">
+          <path d="M5 10.5h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/>
+          <path d="M16 11.8h1.6a2.4 2.4 0 0 1 0 4.8H16"/>
+          <path d="M8 4.5c0 1.4 1.2 1.6 1.2 3M12.4 4.5c0 1.4 1.2 1.6 1.2 3"/>
+        </svg>
+      </div>
+      <div><h3>Pausa real, não digital</h3>
+        <p>Levantar, beber água, olhar para longe por alguns minutos. Trocar
+           uma tela por outra não conta: o cérebro continua processando e não
+           entra em recuperação.</p></div>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <b>Quando procurar apoio.</b> Se o cansaço não passa com o descanso, se a
+    dificuldade de concentração atrapalha o semestre ou se a sensação de
+    sobrecarga virou rotina, vale conversar com alguém. O CEULP conta com o
+    <b>Alteridade</b>, serviço de apoio aos estudantes, com acesso por procura
+    espontânea e sem necessidade de encaminhamento.
+  </div>
+
+  <div class="rodape">
+    Material complementar da cartilha <b>Você não está sozinho</b><br>
+    Disciplina de Intervenção Psicossocial &middot; Prof. Me. Luiz Gustavo Santana
+    &middot; CEULP/ULBRA, 2026
+  </div>
+</div>
+
+<script>
+const TECNICAS = {
+  r478: {rotulo:'4-7-8', descricao:'Inspire por 4, segure por 7 e solte por 8. Reduz a resposta de alerta do organismo.',
+         fases:[['Inspire',4,'abre'],['Segure',7,'mantem'],['Solte',8,'fecha']]},
+  quad: {rotulo:'Quadrada', descricao:'Quatro tempos iguais. Boa para recuperar o foco antes de estudar ou de uma prova.',
+         fases:[['Inspire',4,'abre'],['Segure',4,'mantem'],['Solte',4,'fecha'],['Segure',4,'mantem']]},
+  long: {rotulo:'Alongada', descricao:'Expiração mais longa que a inspiração. A mais simples para quem está começando.',
+         fases:[['Inspire',4,'abre'],['Solte',6,'fecha']]}
+};
+
+let atual = 'r478', rodando = false, iFase = 0, restante = 0, ciclos = 0, cron = null;
+
+const elTec = document.getElementById('tecnicas');
+const elDesc = document.getElementById('descricao');
+const elBola = document.getElementById('bola');
+const elFase = document.getElementById('fase');
+const elConta = document.getElementById('conta');
+const elCiclos = document.getElementById('ciclos');
+const elPlay = document.getElementById('play');
+
+Object.entries(TECNICAS).forEach(([id, t]) => {
+  const b = document.createElement('button');
+  b.textContent = t.rotulo;
+  b.setAttribute('aria-pressed', id === atual);
+  b.onclick = () => { atual = id; zerar(); pintarBotoes(); };
+  elTec.appendChild(b);
+});
+
+function pintarBotoes(){
+  [...elTec.children].forEach((b, i) => {
+    b.setAttribute('aria-pressed', Object.keys(TECNICAS)[i] === atual);
+  });
+  elDesc.textContent = TECNICAS[atual].descricao;
+}
+
+function aplicarEscala(modo, seg){
+  const alvo = modo === 'abre' ? 1 : modo === 'fecha' ? 0.5 : null;
+  if (alvo === null) return;
+  elBola.style.transitionDuration = seg + 's';
+  elBola.style.transform = 'scale(' + alvo + ')';
+}
+
+function entrarNaFase(){
+  const fases = TECNICAS[atual].fases;
+  const [nome, seg, modo] = fases[iFase];
+  restante = seg;
+  elFase.textContent = nome;
+  elConta.textContent = seg;
+  aplicarEscala(modo, seg);
+}
+
+function tique(){
+  restante -= 1;
+  if (restante > 0){ elConta.textContent = restante; return; }
+  const fases = TECNICAS[atual].fases;
+  iFase += 1;
+  if (iFase >= fases.length){ iFase = 0; ciclos += 1;
+    elCiclos.textContent = ciclos + (ciclos === 1 ? ' ciclo' : ' ciclos'); }
+  entrarNaFase();
+}
+
+function tocar(){
+  rodando = true; elPlay.textContent = 'Pausar';
+  entrarNaFase();
+  cron = setInterval(tique, 1000);
+}
+function pausar(){
+  rodando = false; elPlay.textContent = 'Continuar';
+  clearInterval(cron);
+}
+function zerar(){
+  clearInterval(cron); rodando = false; iFase = 0; ciclos = 0;
+  elPlay.textContent = 'Começar';
+  elCiclos.textContent = '0 ciclos';
+  elFase.textContent = 'Pronto?'; elConta.textContent = '—';
+  elBola.style.transitionDuration = '.5s';
+  elBola.style.transform = 'scale(.5)';
+}
+
+elPlay.onclick = () => rodando ? pausar() : tocar();
+document.getElementById('reset').onclick = zerar;
+pintarBotoes();
+</script>
+</body>
+</html>

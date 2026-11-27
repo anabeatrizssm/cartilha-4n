@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Planner semanal mínimo com bloco de foco, material complementar da cartilha Você não está sozinho.">
+<title>Planner Semanal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,600;0,700;0,900;1,900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --verde:#2E7A4E; --verde-fundo:#DCEBE2; --verde-escuro:#1C4F33;
+    --rosa:#F3C4CE; --rosa-fundo:#FBE4E9; --rosa-linha:#C9899C;
+    --roxo:#5B4BC4; --roxo-fundo:#E4E0FA;
+    --coral:#F2552C;
+    --papel:#FBF6EC; --cartao:#FFFFFF;
+    --tinta:#17241C; --tinta-suave:rgba(23,36,28,.60);
+    --borda:rgba(23,36,28,.12);
+    color-scheme:light;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --verde:#6FC694; --verde-fundo:#1C3528; --verde-escuro:#A8DEC0;
+      --rosa:#F3C4CE; --rosa-fundo:#3A2129; --rosa-linha:#C9899C;
+      --roxo:#9D90F0; --roxo-fundo:#262046;
+      --coral:#FF7A54;
+      --papel:#11170F; --cartao:#1A221A;
+      --tinta:#ECF2EC; --tinta-suave:rgba(236,242,236,.64);
+      --borda:rgba(236,242,236,.16);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --verde:#6FC694; --verde-fundo:#1C3528; --verde-escuro:#A8DEC0;
+    --rosa:#F3C4CE; --rosa-fundo:#3A2129; --rosa-linha:#C9899C;
+    --roxo:#9D90F0; --roxo-fundo:#262046;
+    --coral:#FF7A54;
+    --papel:#11170F; --cartao:#1A221A;
+    --tinta:#ECF2EC; --tinta-suave:rgba(236,242,236,.64);
+    --borda:rgba(236,242,236,.16);
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--papel);color:var(--tinta);
+    font-family:'Inter',system-ui,sans-serif;line-height:1.6;}
+  .wrap{max-width:1000px;margin:0 auto;padding-block:34px 56px;padding-inline:16px;}
+
+  .topo{margin-bottom:26px;}
+  .chapeu{font-family:'Archivo',sans-serif;font-weight:600;font-size:11px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-suave);}
+  h1{font-family:'Archivo',sans-serif;font-weight:900;font-style:italic;
+    font-size:clamp(32px,7vw,50px);line-height:1;color:var(--verde);
+    margin:10px 0 12px;letter-spacing:-.01em;text-wrap:balance;}
+  .topo p{margin:0;max-width:58ch;color:var(--tinta-suave);font-size:15px;}
+
+  h2{font-family:'Archivo',sans-serif;font-weight:900;font-style:italic;
+    font-size:25px;color:var(--verde);margin:40px 0 3px;letter-spacing:-.01em;}
+  .sub{color:var(--tinta-suave);font-size:14px;margin:0 0 16px;}
+
+  /* inegociáveis */
+  .tres{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  .slot{background:var(--cartao);border:1.6px solid var(--borda);border-radius:15px;
+    padding:15px 17px;display:flex;gap:13px;align-items:center;}
+  .slot .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;
+    place-items:center;font-family:'Archivo',sans-serif;font-weight:900;
+    font-size:15px;color:#fff;}
+  .slot:nth-child(1) .n{background:var(--verde);}
+  .slot:nth-child(2) .n{background:var(--roxo);}
+  .slot:nth-child(3) .n{background:var(--coral);}
+  .slot input{flex:1;min-width:0;border:none;background:transparent;outline:none;
+    font:500 15px/1.4 'Inter',sans-serif;color:var(--tinta);}
+  .slot input::placeholder{color:var(--tinta-suave);font-weight:400;}
+
+  /* semana */
+  .semana{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));}
+  .dia{background:var(--cartao);border:1.6px solid var(--borda);border-radius:15px;
+    padding:14px 15px;display:flex;flex-direction:column;min-height:160px;}
+  .dia > header{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--verde);
+    padding-bottom:9px;margin-bottom:9px;border-bottom:1.6px solid var(--borda);}
+  .lista{list-style:none;margin:0;padding:0;flex:1;display:flex;
+    flex-direction:column;gap:7px;}
+  .item{display:flex;gap:9px;align-items:flex-start;font-size:13.8px;}
+  .item button.tick{flex:none;width:17px;height:17px;margin-top:2px;padding:0;
+    border-radius:5px;border:1.7px solid var(--borda);background:transparent;
+    cursor:pointer;display:grid;place-items:center;}
+  .item.ok button.tick{background:var(--verde);border-color:var(--verde);}
+  .item.ok span{text-decoration:line-through;color:var(--tinta-suave);}
+  .item span{flex:1;word-break:break-word;}
+  .item button.x{flex:none;border:none;background:transparent;cursor:pointer;
+    color:var(--tinta-suave);font-size:16px;line-height:1;padding:0 2px;}
+  .add{margin-top:10px;width:100%;border:1.6px dashed var(--borda);
+    background:transparent;border-radius:10px;padding:8px;cursor:pointer;
+    font:600 12.5px/1 'Inter',sans-serif;color:var(--tinta-suave);}
+  .add:hover{border-color:var(--verde);color:var(--verde);}
+  .novo{width:100%;border:1.7px solid var(--verde);border-radius:10px;
+    padding:8px 10px;font:500 13.5px/1.3 'Inter',sans-serif;outline:none;
+    margin-top:10px;background:var(--cartao);color:var(--tinta);}
+
+  /* pomodoro */
+  .pomo{background:var(--verde-fundo);border-radius:18px;padding:24px;
+    display:flex;gap:26px;align-items:center;flex-wrap:wrap;}
+  .pomo .mostrador{font-family:'Archivo',sans-serif;font-weight:900;
+    font-size:clamp(46px,12vw,74px);line-height:1;color:var(--verde-escuro);
+    font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  .pomo .info{flex:1;min-width:190px;}
+  .pomo .info b{font-family:'Archivo',sans-serif;font-weight:700;font-size:16px;
+    color:var(--verde-escuro);display:block;}
+  .pomo .info p{margin:3px 0 0;font-size:13.6px;color:var(--verde-escuro);
+    opacity:.78;}
+  .pomo .acoes{display:flex;gap:9px;flex-wrap:wrap;}
+  .btn{font:700 14px/1 'Inter',sans-serif;padding:12px 22px;border-radius:999px;
+    border:none;background:var(--verde);color:var(--papel);cursor:pointer;}
+  .btn.sec{background:transparent;color:var(--verde-escuro);
+    border:1.8px solid var(--verde);}
+
+  .nota{margin-top:34px;background:var(--roxo-fundo);border-radius:16px;
+    padding:20px 22px;font-size:14px;}
+  .nota b{font-weight:700;}
+  .barra-topo{display:flex;justify-content:space-between;align-items:center;
+    gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+  .limpar{border:none;background:transparent;color:var(--tinta-suave);
+    font:600 12.5px/1 'Inter',sans-serif;cursor:pointer;text-decoration:underline;}
+  .rodape{margin-top:38px;padding-top:18px;border-top:1.6px solid var(--borda);
+    font-size:12px;color:var(--tinta-suave);text-align:center;line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <div class="chapeu">Cartilha 4N &middot; Parte 2</div>
+    <h1>PLANNER MÍNIMO</h1>
+    <p>Planejamento que sobrevive a uma semana ruim é planejamento curto.
+       A ideia aqui não é organizar tudo: é deixar visível só o que não pode
+       cair. O resto se encaixa no que sobrar.</p>
+  </header>
+
+  <h2>Os três inegociáveis</h2>
+  <p class="sub">O que precisa acontecer nesta semana, aconteça o que acontecer.</p>
+  <div class="tres" id="tres"></div>
+
+  <div class="barra-topo" style="margin-top:40px;">
+    <div>
+      <h2 style="margin:0;">A semana</h2>
+      <p class="sub" style="margin:2px 0 0;">Poucos itens por dia. Se encher, é sinal de que algo precisa sair.</p>
+    </div>
+    <button class="limpar" id="limpar">Limpar tudo</button>
+  </div>
+  <div class="semana" id="semana"></div>
+
+  <h2>Bloco de foco</h2>
+  <p class="sub">Vinte e cinco minutos de estudo seguidos de cinco de pausa. Funciona no ônibus, no intervalo do trabalho, antes de dormir.</p>
+  <div class="pomo">
+    <div class="mostrador" id="relogio">25:00</div>
+    <div class="info">
+      <b id="modo">Foco</b>
+      <p id="dica">Escolha uma única tarefa e comece. Quando o tempo acabar, pare de verdade.</p>
+    </div>
+    <div class="acoes">
+      <button class="btn" id="pplay">Começar</button>
+      <button class="btn sec" id="ppausa">Zerar</button>
+    </div>
+  </div>
+
+  <div class="nota">
+    <b>Se nada estiver funcionando.</b> Quando várias estratégias já foram
+    tentadas sem resultado, o problema costuma não ser o método, e sim o volume
+    de demandas. Nesse caso a pergunta muda: em vez de
+    &ldquo;como me organizar melhor&rdquo;, vale perguntar
+    &ldquo;o que precisa sair da lista&rdquo;.
+  </div>
+
+  <div class="rodape">
+    Material complementar da cartilha <b>Você não está sozinho</b><br>
+    Disciplina de Intervenção Psicossocial &middot; Prof. Me. Luiz Gustavo Santana
+    &middot; CEULP/ULBRA, 2026
+  </div>
+</div>
+
+<script>
+const DIAS = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const CHAVE = 'planner4n_v1';
+
+let dados = {tres:['','',''], dias:DIAS.map(() => [])};
+try {
+  const bruto = localStorage.getItem(CHAVE);
+  if (bruto) {
+    const lido = JSON.parse(bruto);
+    if (lido && Array.isArray(lido.dias) && lido.dias.length === 7) dados = lido;
+  }
+} catch (e) {}
+
+function salvar(){
+  try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch (e) {}
+}
+
+/* ── inegociáveis ───────────────────────────── */
+const elTres = document.getElementById('tres');
+dados.tres.forEach((valor, i) => {
+  const d = document.createElement('div');
+  d.className = 'slot';
+  const n = document.createElement('div');
+  n.className = 'n'; n.textContent = '0' + (i + 1);
+  const inp = document.createElement('input');
+  inp.type = 'text'; inp.value = valor;
+  inp.placeholder = 'Prova, entrega, compromisso fixo…';
+  inp.oninput = () => { dados.tres[i] = inp.value; salvar(); };
+  d.append(n, inp); elTres.appendChild(d);
+});
+
+/* ── semana ─────────────────────────────────── */
+const elSemana = document.getElementById('semana');
+
+function desenharSemana(){
+  elSemana.textContent = '';
+  DIAS.forEach((nome, di) => {
+    const col = document.createElement('div');
+    col.className = 'dia';
+
+    const cab = document.createElement('header');
+    cab.textContent = nome;
+    col.appendChild(cab);
+
+    const ul = document.createElement('ul');
+    ul.className = 'lista';
+    dados.dias[di].forEach((it, ii) => {
+      const li = document.createElement('li');
+      li.className = 'item' + (it.ok ? ' ok' : '');
+
+      const tick = document.createElement('button');
+      tick.className = 'tick';
+      tick.setAttribute('aria-label', it.ok ? 'Desmarcar' : 'Marcar como feito');
+      if (it.ok) {
+        tick.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" fill="none"'
+          + ' stroke="#fff" stroke-width="2.4" stroke-linecap="round"'
+          + ' stroke-linejoin="round"><path d="M2 6.4 4.7 9 10 3.4"/></svg>';
+      }
+      tick.onclick = () => { it.ok = !it.ok; salvar(); desenharSemana(); };
+
+      const txt = document.createElement('span');
+      txt.textContent = it.texto;
+
+      const x = document.createElement('button');
+      x.className = 'x'; x.textContent = '×';
+      x.setAttribute('aria-label', 'Remover');
+      x.onclick = () => { dados.dias[di].splice(ii, 1); salvar(); desenharSemana(); };
+
+      li.append(tick, txt, x); ul.appendChild(li);
+    });
+    col.appendChild(ul);
+
+    const add = document.createElement('button');
+    add.className = 'add'; add.textContent = '+ adicionar';
+    add.onclick = () => {
+      add.replaceWith(campoNovo(di));
+    };
+    col.appendChild(add);
+    elSemana.appendChild(col);
+  });
+}
+
+function campoNovo(di){
+  const inp = document.createElement('input');
+  inp.className = 'novo'; inp.type = 'text';
+  inp.placeholder = 'O que precisa ser feito?';
+  const confirmar = () => {
+    const v = inp.value.trim();
+    if (v) dados.dias[di].push({texto: v, ok: false});
+    salvar(); desenharSemana();
+  };
+  inp.onkeydown = (ev) => {
+    if (ev.key === 'Enter') { ev.preventDefault(); confirmar(); }
+    if (ev.key === 'Escape') desenharSemana();
+  };
+  inp.onblur = confirmar;
+  setTimeout(() => inp.focus(), 0);
+  return inp;
+}
+
+desenharSemana();
+
+document.getElementById('limpar').onclick = () => {
+  dados = {tres:['','',''], dias:DIAS.map(() => [])};
+  salvar();
+  [...elTres.querySelectorAll('input')].forEach(i => i.value = '');
+  desenharSemana();
+};
+
+/* ── pomodoro ───────────────────────────────── */
+const FOCO = 25 * 60, PAUSA = 5 * 60;
+let restam = FOCO, emFoco = true, ativo = false, cron = null;
+const elRel = document.getElementById('relogio');
+const elModo = document.getElementById('modo');
+const elDica = document.getElementById('dica');
+const elPlay = document.getElementById('pplay');
+
+function pintar(){
+  const m = String(Math.floor(restam / 60)).padStart(2, '0');
+  const s = String(restam % 60).padStart(2, '0');
+  elRel.textContent = m + ':' + s;
+  elModo.textContent = emFoco ? 'Foco' : 'Pausa';
+  elDica.textContent = emFoco
+    ? 'Escolha uma única tarefa e comece. Quando o tempo acabar, pare de verdade.'
+    : 'Levante, beba água, olhe para longe. Trocar uma tela por outra não é pausa.';
+}
+function tique(){
+  restam -= 1;
+  if (restam <= 0){
+    emFoco = !emFoco;
+    restam = emFoco ? FOCO : PAUSA;
+  }
+  pintar();
+}
+elPlay.onclick = () => {
+  if (ativo){ clearInterval(cron); ativo = false; elPlay.textContent = 'Continuar'; }
+  else { cron = setInterval(tique, 1000); ativo = true; elPlay.textContent = 'Pausar'; }
+};
+document.getElementById('ppausa').onclick = () => {
+  clearInterval(cron); ativo = false; emFoco = true; restam = FOCO;
+  elPlay.textContent = 'Começar'; pintar();
+};
+pintar();
+</script>
+</body>
+</html>
